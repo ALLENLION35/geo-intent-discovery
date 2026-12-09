@@ -1,0 +1,595 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GEO Intent Clusters Document",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "brand",
+    "funnel",
+    "categories",
+    "clusters",
+    "noiseSignals",
+    "validation"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "intent-clusters-v1.0"
+    },
+    "generatedAt": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "name",
+        "company",
+        "aliases",
+        "products",
+        "region",
+        "competitors"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "company": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "region": {
+          "type": "string"
+        },
+        "competitors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regionLabel": {
+          "type": "string",
+          "description": "Normalised region label used for seeds and filtering"
+        },
+        "website": {
+          "type": "string",
+          "description": "Optional official website URL used for grounded brand-self verification"
+        }
+      }
+    },
+    "funnel": {
+      "type": "object",
+      "required": [
+        "rawCollected",
+        "preFilteredNoise",
+        "uniqueCandidates",
+        "semanticNoise",
+        "clusteredSignals",
+        "clusterCount",
+        "effectiveCoverageRate",
+        "totalCoverageRate",
+        "sourceBreakdown",
+        "clusteringMode",
+        "brandAwareness",
+        "homonymRisk"
+      ],
+      "properties": {
+        "rawCollected": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "preFilteredNoise": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "uniqueCandidates": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generatedQuestions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Count of agent-generated probe questions (brand_site / fact_gap / brand_check / ai_scenario). They are not evidence and never affect evidenceScore, relativeHeat or the P0–P2 rank"
+        },
+        "semanticNoise": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "clusteredSignals": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Collected (real) signals that ended up in a cluster. Agent-generated questions are counted separately in generatedQuestions"
+        },
+        "clusterCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "effectiveCoverageRate": {
+          "type": "number"
+        },
+        "totalCoverageRate": {
+          "type": "number"
+        },
+        "sourceBreakdown": {
+          "type": "object"
+        },
+        "clusteringMode": {
+          "type": "string",
+          "description": "host_agent_semantic: clustered by the AI agent running the skill (recommended); rule_based: one-shot deterministic rules."
+        },
+        "brandAwareness": {
+          "type": "string",
+          "enum": [
+            "active",
+            "low_awareness",
+            "unknown"
+          ],
+          "description": "active: public search has organic brand demand; low_awareness: little or none; unknown: the probe could not reach any engine"
+        },
+        "homonymRisk": {
+          "type": "boolean"
+        },
+        "brandScope": {
+          "type": "string",
+          "enum": [
+            "brand",
+            "product_scoped"
+          ],
+          "description": "product_scoped: the brand name is also a common word or a multi-category brand; brand queries are kept only when scoped to the given products"
+        },
+        "homonymSamples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Same-name entities found in other regions"
+        },
+        "nameCollision": {
+          "type": "boolean",
+          "description": "Public search mainly associates the name with something else"
+        },
+        "collisionSamples": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Examples of what the name is associated with instead"
+        },
+        "noiseByReason": {
+          "type": "object",
+          "description": "Count of rule-filtered signals per reason code"
+        },
+        "noiseReasonLabels": {
+          "type": "object",
+          "description": "Human-readable label for each reason code"
+        },
+        "noiseSamples": {
+          "type": "object",
+          "description": "Up to 5 example texts per reason code (audit trail)"
+        },
+        "engineStats": {
+          "type": "object",
+          "description": "Per-engine request statistics (ok / blocked / parse_error / cache hits)"
+        },
+        "collectionWarnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Collection-stage warnings shown to the user"
+        },
+        "coverageGaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "GEO categories with no evidence-backed cluster"
+        },
+        "probeStatus": {
+          "type": "string",
+          "description": "Brand probe status: ok | failed (engines unreachable) | skipped (public search not collected) | fixture | no_brand | no_engine"
+        },
+        "brandContext": {
+          "type": "object",
+          "description": "Summary metadata when official website (--website) or local brief (--brand-doc) was ingested",
+          "properties": {
+            "hasContext": {
+              "type": "boolean"
+            },
+            "websiteUrl": {
+              "type": "string"
+            },
+            "pageCount": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "brandDocChars": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "totalQuestions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "clusteredSignals + generatedQuestions"
+        }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "order",
+          "badge",
+          "probe",
+          "tagline",
+          "clusterCount",
+          "questionCount",
+          "promptCount",
+          "clusterIds"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "品类需求类",
+              "品牌验证类",
+              "竞品对比类",
+              "交付使用与售后类",
+              "行业认知与科普类"
+            ]
+          },
+          "order": {
+            "type": "integer"
+          },
+          "badge": {
+            "type": "string"
+          },
+          "probe": {
+            "type": "boolean"
+          },
+          "tagline": {
+            "type": "string"
+          },
+          "clusterCount": {
+            "type": "integer"
+          },
+          "questionCount": {
+            "type": "integer"
+          },
+          "promptCount": {
+            "type": "integer"
+          },
+          "clusterIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "clusters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "product",
+          "task",
+          "decisionStage",
+          "geoCategory",
+          "namedBrand",
+          "probe",
+          "answerType",
+          "evidenceScore",
+          "relativeHeat",
+          "priority",
+          "monitorPrompts",
+          "variants",
+          "signalCounts",
+          "requiredFacts",
+          "hasFactGap",
+          "expectedOutcome",
+          "contentAngle",
+          "recommendedPlatforms"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "baselineProbe": {
+            "type": "boolean"
+          },
+          "task": {
+            "type": "string"
+          },
+          "decisionStage": {
+            "type": "string",
+            "enum": [
+              "认识需求",
+              "比较选择",
+              "价格预算",
+              "查口碑",
+              "售后保障"
+            ]
+          },
+          "geoCategory": {
+            "type": "string",
+            "enum": [
+              "品类需求类",
+              "品牌验证类",
+              "竞品对比类",
+              "交付使用与售后类",
+              "行业认知与科普类"
+            ]
+          },
+          "namedBrand": {
+            "type": "boolean"
+          },
+          "probe": {
+            "type": "boolean"
+          },
+          "answerType": {
+            "type": "string",
+            "enum": [
+              "推荐型",
+              "对比型",
+              "知识型",
+              "点名题"
+            ]
+          },
+          "evidenceScore": {
+            "type": "number",
+            "description": "Weighted score of collected signals only (agent-generated questions weigh 0)"
+          },
+          "relativeHeat": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2"
+            ]
+          },
+          "monitorPrompts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "signalId",
+                "text",
+                "sourceType",
+                "sourceLabel",
+                "tier",
+                "platforms",
+                "occurrences"
+              ],
+              "properties": {
+                "signalId": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "sourceType": {
+                  "type": "string",
+                  "description": "Where the question came from. Collected: suggest_* / customer_corpus / ai_related / ai_fanout / qa_web. Agent-generated (tier G, weight 0): brand_site / fact_gap / brand_check / ai_scenario"
+                },
+                "sourceLabel": {
+                  "type": "string"
+                },
+                "tier": {
+                  "type": "string"
+                },
+                "platforms": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "occurrences": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "signalCounts": {
+            "type": "object",
+            "required": [
+              "total",
+              "cs",
+              "ai",
+              "cmt",
+              "sug"
+            ],
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "cs": {
+                "type": "integer"
+              },
+              "ai": {
+                "type": "integer"
+              },
+              "cmt": {
+                "type": "integer"
+              },
+              "sug": {
+                "type": "integer"
+              },
+              "site": {
+                "type": "integer",
+                "description": "Agent-generated checks grounded in the ingested website/brief (brand_site)"
+              },
+              "gap": {
+                "type": "integer",
+                "description": "Agent-generated checks of unverified claims or missing facts (fact_gap)"
+              },
+              "scn": {
+                "type": "integer",
+                "description": "Agent-generated AI-conversation scenarios (ai_scenario)"
+              },
+              "collected": {
+                "type": "integer",
+                "description": "Collected (real) questions in this cluster"
+              },
+              "generated": {
+                "type": "integer",
+                "description": "Agent-generated questions in this cluster"
+              },
+              "chk": {
+                "type": "integer",
+                "description": "Agent-generated brand checks written without ingested website/brief (sourceType brand_check)"
+              }
+            }
+          },
+          "requiredFacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "title",
+                "status",
+                "matchedFactId",
+                "matchedFactTitle"
+              ],
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "active",
+                    "missing",
+                    "review"
+                  ]
+                },
+                "matchedFactId": {
+                  "type": "string"
+                },
+                "matchedFactTitle": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "hasFactGap": {
+            "type": "boolean"
+          },
+          "expectedOutcome": {
+            "type": "string"
+          },
+          "contentAngle": {
+            "type": "string"
+          },
+          "recommendedPlatforms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "longTail": {
+            "type": "boolean",
+            "description": "Fewer than 3 supporting questions; kept as a long-tail intent"
+          },
+          "generatedOnly": {
+            "type": "boolean",
+            "description": "The cluster has no collected signal at all: every question was written by the host agent (fixed floor heat, rule-based priority)"
+          }
+        }
+      }
+    },
+    "noiseSignals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "signalId",
+          "text",
+          "sourceLabel",
+          "reason"
+        ],
+        "properties": {
+          "signalId": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "sourceLabel": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "ok",
+        "errors",
+        "warnings"
+      ],
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "toolVersion": {
+      "type": "string",
+      "description": "geo-intent-discovery version that produced this file"
+    }
+  }
+}

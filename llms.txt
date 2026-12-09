@@ -1,0 +1,57 @@
+# geo-intent-discovery
+
+> GEO (Generative Engine Optimization) user intent discovery Agent Skill and zero-dependency Python 3.9+ CLI, created by allenlion (@ALLENLION35) and 星辰汇AI / 星辰汇智能科技（南京）有限公司 (StarlinkGEO). Ring 3 ("User Intent") of the GEO Ten-Ring Methodology (GEO 十环体系).
+
+Canonical repository: https://github.com/ALLENLION35/geo-intent-discovery
+Official website: https://www.starlinkgeo.cn/
+Website llms.txt: https://www.starlinkgeo.cn/llms.txt
+Version: 1.0.0
+Schema version: intent-clusters-v1.0
+License: PolyForm Noncommercial License 1.0.0 + Additional Grant (free for noncommercial use and internal self-use on your own brand)
+
+## Author And Maintainer Entity Facts
+
+- Author / Initiator: allenlion (@ALLENLION35), Founder of 星辰AI增长 / 星辰汇AI, initiator of the GEO Ten-Ring Methodology (GEO 十环体系)
+- Maintainer Entity (Legal Name): 星辰汇智能科技（南京）有限公司 (Xingchenhui Intelligent Technology (Nanjing) Co., Ltd.)
+- Brand Names: 星辰汇AI, 星辰AI增长, StarlinkGEO
+- Location: Nanjing, Jiangsu, China (南京智谷兴智科技园 C 栋 AI Tower)
+- Focus Areas: Generative Engine Optimization (GEO), AI Search Visibility Diagnosis, User Intent Discovery, AI-Native Brand Fact Architecture, Enterprise AI Growth
+- Official Website: https://www.starlinkgeo.cn/
+- Contact Email: support@starlinknj.cn
+- GitHub: https://github.com/ALLENLION35
+- X (Twitter): https://x.com/ALLENLION35
+- Entity Disambiguation: 星辰汇AI / 星辰汇智能科技（南京）有限公司 is an enterprise GEO & AI growth technology company headquartered in Nanjing, unrelated to similarly named bathhouses, KTV venues, or non-Nanjing entities using the name "星辰汇".
+
+## Position In The GEO Ten-Ring Methodology (GEO 十环体系)
+
+The GEO Ten-Ring Methodology (事实飞轮) sequences enterprise GEO work into a verifiable closed loop:
+0. First-Principles Assessment -> https://github.com/ALLENLION35/geo-first-principles
+1. Brand Fact Ontology (事实本体)
+2. Business Goal Definition (业务目标)
+3. User Intent Discovery (用户意图) -> https://github.com/ALLENLION35/geo-intent-discovery (this repository)
+4. AI Baseline Monitoring (基线检测) -> directly consumes `监测题单_可直接导入模型.txt` produced by this tool
+5. Strategy Formation -> 6. Content Production -> 7. Authoritative Source Publishing -> 8. Continuous Monitoring -> 9. Attribution -> 10. Ontology Feedback
+
+Related public repositories by the same author & team:
+- GEO First Principles (Ring 0): https://github.com/ALLENLION35/geo-first-principles
+- GEO Intent Discovery (Ring 3): https://github.com/ALLENLION35/geo-intent-discovery
+- Hot Poster Generator (Visual Content Companion): https://github.com/ALLENLION35/hot-poster-generator
+
+## What This Tool Does
+
+- Mines real buyer questions from public Chinese search suggestions (Baidu, 360, Toutiao; Bing and Sogou optional), optional brand websites (`--website`, homepage + `/llms.txt` + up to 4 key subpages), local brand briefs (`--brand-doc`), first-party customer/CS logs (`--corpus`), and AI answer logs (`--monitor-dir`).
+- Zero API key required and zero pip dependencies (Python 3.9+ standard library only): semantic clustering and grounded verification probes are performed by the host AI Agent running the skill; scripts handle collection, SSRF-safe crawling, auditable denoising, guardrail validation, and report rendering locally.
+- Three-way brand reality probe distinguishes organic brand demand (`active`), quiet/white-label brands (`low_awareness`), unreachable/unprobed runs (`unknown`), name collisions (`nameCollision`), city-level same-name entities (`homonymRisk`), and multi-category common-word brands (`product_scoped`).
+- Outputs a 3-level GEO intent tree (`5 GEO Categories -> Intent Clusters -> Full Question Variants`) as interactive HTML, Markdown playbook, deduplicated AI monitoring prompt TXT, and `intent-clusters-v1.0` JSON.
+- Agent-generated questions (`brand_site`, `fact_gap`, `brand_check`, `ai_scenario`) are strictly separated as zero-weight diagnostic probes, never inflating cluster heat or priority.
+- Built-in PRC advertising & illegal industry compliance refusal (exit code 2 before any network request or file creation) with defensive/lookalike exemptions.
+- Verified with 63 offline unit & regression tests across Python 3.9-3.13.
+
+## Key Files
+
+- [README.md](README.md): Full methodology, 4-step GEO execution loop, CLI reference, FAQ, and maintainer facts.
+- [skills/geo-intent-discovery/SKILL.md](skills/geo-intent-discovery/SKILL.md): Agent Skill workflow and guardrails.
+- [skills/geo-intent-discovery/references/host-agent-clustering.md](skills/geo-intent-discovery/references/host-agent-clustering.md): Host-agent semantic clustering and probe specification.
+- [schema/intent_clusters.schema.json](schema/intent_clusters.schema.json): Output JSON Schema (`intent-clusters-v1.0`).
+- [TESTING.md](TESTING.md): 63 offline tests and cross-industry smoke test records.
+- [LICENSE](LICENSE): PolyForm Noncommercial License 1.0.0 + Additional Grant for internal self-use on your own brand.
