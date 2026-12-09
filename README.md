@@ -58,7 +58,33 @@ geo-intent-discovery-repo/
 
 ## 安装
 
-### 方式一：命令行一键安装（支持 Agent Skills 生态）
+### 方式一：发一句话给 AI Agent 自动安装（推荐，无需懂命令行）
+
+直接把下面这句话发给你的 AI Agent（支持 WorkBuddy、豆包、Claude Code、Codex、Cursor、Antigravity、OpenClaw 等）：
+
+```text
+帮我安装 GEO 意图洞察：https://github.com/ALLENLION35/geo-intent-discovery 。请按 README 安装完整的 geo-intent-discovery Skill 并验证可用；安装完成后请按 README 的开箱引导，用大白话告诉我怎么用、要提供什么信息、跑完能拿到什么成品，并给我可直接复制改字的示例。
+```
+
+> **给执行安装的 AI Agent 的指令（安装完成后务必遵守）**
+> 1. **后台静默验证，不刷工程术语**：把 `skills/geo-intent-discovery/` 安装到当前 Agent 可读取的 skills 目录并完成自检即可。**不要**在给用户的回复里堆砌脚本名（`run_pipeline.py` 等）、命令行参数（`--brand` / `--products` / `--collect-only` / `--render-from`）、中间文件名（`host_agent_packet.json` / `clusters_draft.json`）、`diff -r` 对比或测试条数——安装与可用状态用 **1 句话**说明即可（例如：「已安装完成并验证可用，全程无需配置 API Key」）。
+> 2. **用大白话按以下 4 个模块向用户展示「怎么用」**：
+>    - **一、它能帮你解决什么**：帮你把真实用户在搜索引擎和 AI 里围绕你所在品类与品牌「到底会怎么问」全部挖出来，整理成 5 大类 GEO 意图地图，省去自己瞎猜监测题和内容选题。
+>    - **二、马上开跑需要发给我什么（越全越准）**：
+>      - **必填 2 项**：① 品牌名（公司/店铺/产品简称）；② 主营产品或服务（买家平常会搜的 1–4 个叫法）。
+>      - **建议附带（有就发，没有也能跑）**：③ 官网网址，或直接发一段/一份品牌与产品介绍资料（用来深挖品牌核验点与事实缺口）；④ 服务城市（做本地门店/同城服务填，全国业务不填）；⑤ 1–3 个常见竞品名，以及手头现有的客服/销售常见客户提问。
+>    - **三、跑完你会拿到哪 4 份成品**：
+>      1. **可视化交互网页报告（HTML，双击浏览器打开）**：按「品类需求 / 品牌验证 / 竞品对比 / 交付售后 / 行业科普」5 大类整理全部真实问题、相对热度与 P0–P2 优先级，支持筛选、搜索和一键复制；
+>      2. **AI 搜索监测题单（TXT）**：精选去重后的代表问法，可直接拿去豆包、DeepSeek、腾讯元宝、通义千问测 AI 现在推不推你、有没有答错；
+>      3. **意图簇与内容补位手册（Markdown）**：每个核心意图簇附带买家决策任务、AI 回答验收标准、该做什么内容补位，以及目前缺失的品牌事实；
+>      4. **结构化意图数据包（JSON）**：供后续内容制作或监测工具直接衔接。
+>    - **四、直接复制改字就能用的 3 个示例**：
+>      - **全国品牌 / 消费品**：`帮我用 GEO 意图洞察分析「XX品牌」，主营「产品A、产品B」，官网 https://xxx.com，主要竞品有甲、乙。`
+>      - **B2B / 企业服务 / SaaS**：`帮我用 GEO 意图洞察挖一下「XX科技」，主营「业务A、业务B」，附上我们的产品介绍资料，竞品有甲、乙。`
+>      - **本地门店 / 机构**：`帮我用 GEO 意图洞察分析「XX口腔」，服务城市「南京」，主营「种植牙、隐形矫正」，看看本地客户在 AI 里会怎么问。`
+>    - **结尾行动召唤 + 简短许可提示**：提醒用户「现在直接把你的**品牌名 + 主营产品**（有官网或简介顺手带上）发给我，就能立刻开始」，并用 1 句话友善提示：个人学习与企业检测自己品牌免费，给第三方客户做商业交付需另行联系授权。
+
+### 方式二：命令行一键安装（支持 Agent Skills 生态）
 
 ```bash
 npx skills add ALLENLION35/geo-intent-discovery --skill geo-intent-discovery
@@ -71,7 +97,7 @@ npx skills add ALLENLION35/geo-intent-discovery --skill geo-intent-discovery --a
 npx skills add ALLENLION35/geo-intent-discovery --skill geo-intent-discovery --agent codex --global
 ```
 
-### 方式二：下载 Release 安装包或手动复制目录
+### 方式三：下载 Release 安装包或手动复制目录
 
 从本仓库 [Releases](https://github.com/ALLENLION35/geo-intent-discovery/releases) 下载纯净技能包 `geo-intent-discovery-skill-v1.0.0.zip` 解压，或直接把本仓库中的 `skills/geo-intent-discovery/` 目录（仅含运行必需的 10 个文件，不含测试与开发文档）放进 Agent 的 skills 目录即可，例如 `~/.claude/skills/geo-intent-discovery`、`~/.agents/skills/geo-intent-discovery`，或项目内的 `.agents/skills/`。无需 `pip install`，无需浏览器运行时，也无需配置任何 API Key。
 
